@@ -1,0 +1,136 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap');
+
+@layer base {
+  :root {
+    --accent:        #c8622e;
+    --accent-h:      #e8845a;
+    --accent-bg:     rgba(200,98,46,0.08);
+    --accent-border: rgba(200,98,46,0.22);
+    --glow:          rgba(200,98,46,0.18);
+  }
+  .dark {
+    --accent:        #e07840;
+    --accent-h:      #f0a070;
+    --accent-bg:     rgba(224,120,64,0.10);
+    --accent-border: rgba(224,120,64,0.28);
+    --glow:          rgba(224,120,64,0.22);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    /* NO global grain overlay — it was leaking onto modal, footer,
+       docs page.  Grain is now inlined in <Hero> only. */
+  }
+
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgba(0,0,0,.12); border-radius: 99px; }
+  .dark ::-webkit-scrollbar-thumb { background: rgba(255,255,255,.1); }
+}
+
+@layer components {
+  /* ─── Accent colour helpers ─── */
+  .c-accent        { color: var(--accent); }
+  .bg-c-accent     { background-color: var(--accent); }
+  .bg-c-accent-bg  { background-color: var(--accent-bg); }
+  .border-c-accent { border-color: var(--accent-border); }
+
+  /* ─── Buttons ─── */
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-white text-sm font-medium
+           transition-all duration-200 hover:-translate-y-0.5 select-none cursor-pointer;
+    background: var(--accent);
+  }
+  .btn-primary:hover {
+    background: var(--accent-h);
+    box-shadow: 0 6px 22px var(--glow);
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-normal
+           border border-stone-200 dark:border-stone-700
+           bg-white dark:bg-stone-800/80
+           text-stone-800 dark:text-stone-200
+           transition-all duration-200 hover:-translate-y-0.5
+           hover:bg-stone-50 dark:hover:bg-stone-700/80 select-none cursor-pointer;
+  }
+
+  .btn-icon {
+    @apply w-9 h-9 rounded-lg border border-stone-200 dark:border-stone-700
+           bg-white dark:bg-stone-800/80 text-stone-500 dark:text-stone-400
+           flex items-center justify-center transition-all duration-200
+           hover:text-stone-800 dark:hover:text-stone-100
+           hover:bg-stone-100 dark:hover:bg-stone-700 cursor-pointer;
+  }
+
+  /* ─── Section headings ─── */
+  .section-eyebrow {
+    @apply inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.12em] mb-3;
+    color: var(--accent);
+  }
+  .section-eyebrow::before {
+    content: '';
+    display: block;
+    width: 18px;
+    height: 1.5px;
+    background: var(--accent);
+    border-radius: 2px;
+  }
+
+  .section-title {
+    @apply font-serif text-4xl md:text-[3.2rem] leading-[1.08] tracking-tight
+           text-stone-900 dark:text-stone-50 mb-3;
+  }
+
+  .section-sub {
+    @apply text-[15px] text-stone-500 dark:text-stone-400 leading-relaxed font-light max-w-xl;
+  }
+
+  /* ─── Cards ─── */
+  .card {
+    @apply bg-white dark:bg-stone-800/70 border border-stone-200 dark:border-stone-700/60
+           rounded-2xl transition-all duration-300;
+  }
+
+  /* ─── Footer — always clean, explicit solid background ─── */
+  footer {
+    background: #f8f7f4;
+    position: relative;
+    z-index: 10;
+  }
+  .dark footer {
+    background: #0e0d0b;
+  }
+
+  /* ─── All non-hero sections — explicit solid backgrounds ─── */
+  #features,
+  #how-it-works,
+  #preview,
+  #comparison {
+    position: relative;
+    z-index: 5;
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Typing cursor — used in DevModal role animation
+───────────────────────────────────────────────────────────── */
+.typing-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 0.85em;
+  background: var(--accent);
+  margin-left: 1px;
+  vertical-align: middle;
+  animation: blink 0.8s step-end infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
